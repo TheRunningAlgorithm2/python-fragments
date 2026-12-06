@@ -21,7 +21,7 @@ from fragments.ast_nodes import (
     ASTStyle,
     ASTTemplate,
 )
-from fragments.grammar import ParsingError
+from fragments.exceptions import ParsingError
 from fragments.source import Source
 from fragments.transpiled_code_writer import TranspiledCodeWriter
 

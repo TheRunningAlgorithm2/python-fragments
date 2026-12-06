@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import cast
 
 from fragments import grammar, transpiler
+from fragments.exceptions import ParsingError
 from fragments.source import Source
 
 
@@ -97,7 +98,7 @@ def black(args: argparse.Namespace) -> None:
         source = source_path.read_text()
         try:
             formatted = formatter.format_source(source, configuration.mode)
-        except grammar.ParsingError as error:
+        except ParsingError as error:
             line, column = _line_and_column(source, error.source_start)
             print(f"{path}:{line}:{column}: {error}", file=sys.stderr)
             failed = True

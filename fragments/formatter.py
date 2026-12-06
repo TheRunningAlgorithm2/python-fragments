@@ -176,7 +176,7 @@ def format_source(source_string: str, mode: black.Mode | None = None) -> str:
         fragment byte-for-byte identical to the input.
 
     Raises:
-        grammar.ParsingError: If the source is not valid fragments syntax.
+        exceptions.ParsingError: If the source is not valid fragments syntax.
         black.InvalidInput: If the Python around the fragments is not valid.
     """
     _, module = grammar.expect_module(Source.from_string(source_string))

@@ -6,10 +6,10 @@ from typing import cast
 from fragments.lsp import based_proxy
 from fragments.lsp.based_proxy import handle_from_client, FILE_STATES
 from fragments.lsp.file_state import FileState
-from fragments import grammar
+from fragments.exceptions import ParsingError
 
 
-def _parse_error_diagnostic(text: str, error: grammar.ParsingError) -> types.Diagnostic:
+def _parse_error_diagnostic(text: str, error: ParsingError) -> types.Diagnostic:
     line_starts = [0] + [i + 1 for i, char in enumerate(text) if char == "\n"]
     offset = min(error.source_start, max(0, len(text) - 1))
     line = bisect.bisect_right(line_starts, offset) - 1
@@ -58,7 +58,7 @@ async def did_open(message: REQUESTS | NOTIFICATIONS) -> None:
         based_proxy.PARSE_ERRORS[document.uri] = None
         FILE_STATES[document.uri] = file_state
         document.text = file_state.original if file_state.vanilla else file_state.transpiled
-    except grammar.ParsingError as error:
+    except ParsingError as error:
         based_proxy.PARSE_ERRORS[document.uri] = _parse_error_diagnostic(document.text, error)
         publish_parse_error_diagnostics(document.uri)
 
@@ -81,7 +81,7 @@ async def did_change(message: REQUESTS | NOTIFICATIONS) -> None:
         notification.params.content_changes = [types.TextDocumentContentChangeWholeDocument(text=file_state.original if file_state.vanilla else file_state.transpiled)]
         if had_parse_error:
             publish_parse_error_diagnostics(uri)
-    except grammar.ParsingError as error:
+    except ParsingError as error:
         based_proxy.PARSE_ERRORS[uri] = _parse_error_diagnostic(text, error)
         publish_parse_error_diagnostics(uri)
 

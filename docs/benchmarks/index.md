@@ -16,11 +16,11 @@ python benchmarks/transpilation/benchmark.py
 
 ```
 Transpiler benchmark (5000 iterations × 5 repeats)
-  Fragments: 119.2 µs
-  Jinja2:    926.8 µs
+  Fragments: 108.7 µs
+  Jinja2:    976.2 µs
 ```
 
-Fragments transpiles a file like this in 119.2 µs — about 8× faster than Jinja2 compiles an equivalent template. At around 8,400 transpilations per second, a file can be transpiled 1,400 times per character typed at a fast typing speed — this will never be the limiting factor in LSP or IDE performance.
+Fragments transpiles a file like this in 108.7 µs, about 9× faster than Jinja2 compiles an equivalent template. At around 9,200 transpilations per second, a file can be transpiled 1,500 times per character typed at a fast typing speed. This will never be the limiting factor in LSP or IDE performance.
 
 ## Calls
 
